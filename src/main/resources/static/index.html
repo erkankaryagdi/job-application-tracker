@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>İş Başvuru Takip</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1250px;
+            margin: 40px auto;
+        }
+
+        /* HEADER */
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .header p {
+            margin: 8px 0 0;
+            color: #6b7280;
+        }
+
+        /* İSTATİSTİKLER */
+
+        .istatistikler {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .istatistik {
+            background: white;
+            padding: 21px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #eef0f4;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .istatistik h3 {
+            margin: 0 0 10px;
+            color: #6b7280;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .istatistik p {
+            margin: 0;
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .istatistik::after {
+            content: "";
+            position: absolute;
+            right: -25px;
+            top: -25px;
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: #eef2ff;
+        }
+
+        .istatistik:nth-child(2)::after {
+            background: #eff6ff;
+        }
+
+        .istatistik:nth-child(3)::after {
+            background: #fff7ed;
+        }
+
+        .istatistik:nth-child(4)::after {
+            background: #ecfdf5;
+        }
+
+        .istatistik:nth-child(5)::after {
+            background: #fef2f2;
+        }
+
+        .istatistik:nth-child(6)::after {
+            background: #f0fdf4;
+        }
+
+        /* DASHBOARD */
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .kart {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #eef0f4;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-grid .kart {
+            margin-bottom: 0;
+        }
+
+        .kart-baslik {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .kart h2 {
+            margin: 0;
+            font-size: 19px;
+        }
+
+        .kart-aciklama {
+            color: #9ca3af;
+            font-size: 12px;
+        }
+
+        /* DURUM ÇUBUKLARI */
+
+        .durum-satir {
+            margin-bottom: 18px;
+        }
+
+        .durum-ust {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 7px;
+            font-size: 13px;
+        }
+
+        .durum-isim {
+            font-weight: 600;
+        }
+
+        .durum-sayi {
+            color: #6b7280;
+        }
+
+        .progress {
+            height: 8px;
+            background: #f0f1f3;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-basvuru {
+            background: #2563eb;
+        }
+
+        .progress-mulakat {
+            background: #f97316;
+        }
+
+        .progress-teklif {
+            background: #10b981;
+        }
+
+        .progress-reddedildi {
+            background: #ef4444;
+        }
+
+        .progress-ise {
+            background: #16a34a;
+        }
+
+        /* PERFORMANS */
+
+        .performans {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .performans-satir {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 10px;
+        }
+
+        .performans-sol {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .performans-baslik {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .performans-aciklama {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        .performans-oran {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        /* SON BAŞVURULAR */
+
+        .son-basvurular {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .son-basvuru {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 13px 15px;
+            border: 1px solid #eef0f4;
+            border-radius: 10px;
+        }
+
+        .son-sol h4 {
+            margin: 0 0 4px;
+            font-size: 14px;
+        }
+
+        .son-sol p {
+            margin: 0;
+            color: #6b7280;
+            font-size: 12px;
+        }
+
+        .son-sag {
+            text-align: right;
+        }
+
+        .son-tarih {
+            display: block;
+            margin-top: 5px;
+            font-size: 11px;
+            color: #9ca3af;
+        }
+
+        /* FORM */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-grup {
+            margin-bottom: 5px;
+        }
+
+        .form-grup label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .form-grup input,
+        .form-grup select {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+            background: white;
+        }
+
+        .form-grup input:focus,
+        .form-grup select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        }
+
+        .butonlar {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            border: none;
+            padding: 11px 17px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .kaydet {
+            background: #2563eb;
+            color: white;
+        }
+
+        .kaydet:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .iptal {
+            background: #6b7280;
+            color: white;
+        }
+
+        .iptal:hover {
+            background: #4b5563;
+        }
+
+        /* ARAMA */
+
+        .arama {
+            margin-bottom: 15px;
+        }
+
+        .arama input {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #d1d5db;
+            border-radius: 9px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .arama input:focus {
+            border-color: #2563eb;
+        }
+
+        /* FİLTRE */
+
+        .filtreler {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .filtre {
+            background: #f3f4f6;
+            color: #374151;
+            border: 1px solid #e5e7eb;
+        }
+
+        .filtre:hover {
+            background: #e5e7eb;
+        }
+
+        /* BAŞVURU */
+
+        .basvuru {
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 13px;
+            transition: 0.2s;
+            background: #fff;
+        }
+
+        .basvuru:hover {
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+            transform: translateY(-1px);
+        }
+
+        .basvuru-ust {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .basvuru h3 {
+            margin: 0 0 6px;
+            font-size: 19px;
+        }
+
+        .pozisyon {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .durum {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .durum-basvuru {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .durum-mulakat {
+            background: #fff7ed;
+            color: #ea580c;
+        }
+
+        .durum-teklif {
+            background: #ecfdf5;
+            color: #059669;
+        }
+
+        .durum-reddedildi {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .durum-ise {
+            background: #f0fdf4;
+            color: #16a34a;
+        }
+
+        .tarih {
+            margin-top: 14px;
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        .basvuru-alt {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 17px;
+            padding-top: 14px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .basvuru-butonlari {
+            display: flex;
+            gap: 8px;
+        }
+
+        .edit {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .edit:hover {
+            background: #d97706;
+        }
+
+        .delete {
+            background: #ef4444;
+            color: white;
+        }
+
+        .delete:hover {
+            background: #dc2626;
+        }
+
+        .gizli {
+            display: none;
+        }
+
+        .bos-mesaj {
+            text-align: center;
+            color: #9ca3af;
+            padding: 35px 20px;
+            font-size: 14px;
+        }
+
+        /* MOBİL */
+
+        @media (max-width: 850px) {
+
+            .istatistikler {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+
+            .container {
+                width: 94%;
+                margin: 25px auto;
+            }
+
+            .header h1 {
+                font-size: 25px;
+            }
+
+            .istatistikler {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .istatistik {
+                padding: 16px;
+            }
+
+            .istatistik p {
+                font-size: 25px;
+            }
+
+            .kart {
+                padding: 18px;
+            }
+
+            .basvuru-ust {
+                flex-direction: column;
+            }
+
+            .basvuru-alt {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .son-basvuru {
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .son-sag {
+                text-align: left;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>İş Başvuru Takip</h1>
+
+        <p>
+            İş başvurularını tek yerden kolayca takip et.
+        </p>
+
+    </div>
+
+
+    <!-- İSTATİSTİKLER -->
+
+    <div class="istatistikler">
+
+        <div class="istatistik">
+            <h3>Toplam Başvuru</h3>
+            <p id="toplamBasvuru">0</p>
+        </div>
+
+        <div class="istatistik">
+            <h3>Başvuru Yapıldı</h3>
+            <p id="basvuruSayisi">0</p>
+        </div>
+
+        <div class="istatistik">
+            <h3>Mülakat</h3>
+            <p id="mulakatSayisi">0</p>
+        </div>
+
+        <div class="istatistik">
+            <h3>Teklif</h3>
+            <p id="teklifSayisi">0</p>
+        </div>
+
+        <div class="istatistik">
+            <h3>Reddedildi</h3>
+            <p id="reddedildiSayisi">0</p>
+        </div>
+
+        <div class="istatistik">
+            <h3>İşe Alındı</h3>
+            <p id="iseAlindiSayisi">0</p>
+        </div>
+
+    </div>
+
+
+    <!-- DASHBOARD -->
+
+    <div class="dashboard-grid">
+
+        <!-- DURUM DAĞILIMI -->
+
+        <div class="kart">
+
+            <div class="kart-baslik">
+
+                <h2>Başvuru Durumu</h2>
+
+                <span class="kart-aciklama">
+                    Genel dağılım
+                </span>
+
+            </div>
+
+
+            <div class="durum-satir">
+
+                <div class="durum-ust">
+
+                    <span class="durum-isim">
+                        Başvuru Yapıldı
+                    </span>
+
+                    <span class="durum-sayi"
+                          id="progressBasvuruText">
+                        0
+                    </span>
+
+                </div>
+
+                <div class="progress">
+
+                    <div
+                            id="progressBasvuru"
+                            class="progress-bar progress-basvuru">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="durum-satir">
+
+                <div class="durum-ust">
+
+                    <span class="durum-isim">
+                        Mülakat
+                    </span>
+
+                    <span class="durum-sayi"
+                          id="progressMulakatText">
+                        0
+                    </span>
+
+                </div>
+
+                <div class="progress">
+
+                    <div
+                            id="progressMulakat"
+                            class="progress-bar progress-mulakat">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="durum-satir">
+
+                <div class="durum-ust">
+
+                    <span class="durum-isim">
+                        Teklif
+                    </span>
+
+                    <span class="durum-sayi"
+                          id="progressTeklifText">
+                        0
+                    </span>
+
+                </div>
+
+                <div class="progress">
+
+                    <div
+                            id="progressTeklif"
+                            class="progress-bar progress-teklif">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="durum-satir">
+
+                <div class="durum-ust">
+
+                    <span class="durum-isim">
+                        Reddedildi
+                    </span>
+
+                    <span class="durum-sayi"
+                          id="progressReddedildiText">
+                        0
+                    </span>
+
+                </div>
+
+                <div class="progress">
+
+                    <div
+                            id="progressReddedildi"
+                            class="progress-bar progress-reddedildi">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="durum-satir">
+
+                <div class="durum-ust">
+
+                    <span class="durum-isim">
+                        İşe Alındı
+                    </span>
+
+                    <span class="durum-sayi"
+                          id="progressIseText">
+                        0
+                    </span>
+
+                </div>
+
+                <div class="progress">
+
+                    <div
+                            id="progressIse"
+                            class="progress-bar progress-ise">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PERFORMANS -->
+
+        <div class="kart">
+
+            <div class="kart-baslik">
+
+                <h2>Başvuru Performansı</h2>
+
+                <span class="kart-aciklama">
+                    Başarı oranları
+                </span>
+
+            </div>
+
+
+            <div class="performans">
+
+                <div class="performans-satir">
+
+                    <div class="performans-sol">
+
+                        <span class="performans-baslik">
+                            Mülakat Oranı
+                        </span>
+
+                        <span class="performans-aciklama">
+                            Başvuruların mülakata dönüşme oranı
+                        </span>
+
+                    </div>
+
+                    <span
+                            class="performans-oran"
+                            id="mulakatOrani">
+                        %0
+                    </span>
+
+                </div>
+
+
+                <div class="performans-satir">
+
+                    <div class="performans-sol">
+
+                        <span class="performans-baslik">
+                            Teklif Oranı
+                        </span>
+
+                        <span class="performans-aciklama">
+                            Başvuruların teklif aşamasına gelme oranı
+                        </span>
+
+                    </div>
+
+                    <span
+                            class="performans-oran"
+                            id="teklifOrani">
+                        %0
+                    </span>
+
+                </div>
+
+
+                <div class="performans-satir">
+
+                    <div class="performans-sol">
+
+                        <span class="performans-baslik">
+                            İşe Alınma Oranı
+                        </span>
+
+                        <span class="performans-aciklama">
+                            Başvuruların işe dönüşme oranı
+                        </span>
+
+                    </div>
+
+                    <span
+                            class="performans-oran"
+                            id="iseAlinmaOrani">
+                        %0
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SON BAŞVURULAR -->
+
+    <div class="kart">
+
+        <div class="kart-baslik">
+
+            <h2>Son Başvurular</h2>
+
+            <span class="kart-aciklama">
+                Son eklenen başvurular
+            </span>
+
+        </div>
+
+        <div
+                id="sonBasvurular"
+                class="son-basvurular">
+
+        </div>
+
+    </div>
+
+
+    <!-- FORM -->
+
+    <div class="kart">
+
+        <h2 id="formBaslik">
+            Yeni Başvuru
+        </h2>
+
+
+        <div class="form-grid">
+
+            <div class="form-grup">
+
+                <label for="sirket">
+                    Şirket
+                </label>
+
+                <input
+                        type="text"
+                        id="sirket"
+                        placeholder="Örn: Google">
+
+            </div>
+
+
+            <div class="form-grup">
+
+                <label for="pozisyon">
+                    Pozisyon
+                </label>
+
+                <input
+                        type="text"
+                        id="pozisyon"
+                        placeholder="Örn: Java Backend Developer">
+
+            </div>
+
+
+            <div class="form-grup">
+
+                <label for="basvuruTarihi">
+                    Başvuru Tarihi
+                </label>
+
+                <input
+                        type="date"
+                        id="basvuruTarihi">
+
+            </div>
+
+
+            <div class="form-grup">
+
+                <label for="durum">
+                    Durum
+                </label>
+
+                <select id="durum">
+
+                    <option value="Basvuru yapildi">
+                        Başvuru Yapıldı
+                    </option>
+
+                    <option value="Mulakat">
+                        Mülakat
+                    </option>
+
+                    <option value="Teklif">
+                        Teklif
+                    </option>
+
+                    <option value="Reddedildi">
+                        Reddedildi
+                    </option>
+
+                    <option value="Ise alindi">
+                        İşe Alındı
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <div class="butonlar">
+
+            <button
+                    class="kaydet"
+                    id="kaydetBtn"
+                    onclick="basvuruKaydet()">
+
+                + Başvuru Ekle
+
+            </button>
+
+
+            <button
+                    class="iptal gizli"
+                    id="iptalBtn"
+                    onclick="duzenlemeyiIptalEt()">
+
+                İptal
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- BAŞVURULAR -->
+
+    <div class="kart">
+
+        <div class="kart-baslik">
+
+            <h2>
+                Başvurularım
+            </h2>
+
+        </div>
+
+
+        <div class="arama">
+
+            <input
+                    type="text"
+                    id="arama"
+                    placeholder="Şirket veya pozisyon ara..."
+                    oninput="listeyiFiltrele()">
+
+        </div>
+
+
+        <div class="filtreler">
+
+            <button
+                    class="filtre"
+                    onclick="durumFiltresi = null; listeyiFiltrele()">
+
+                Tümü
+
+            </button>
+
+
+            <button
+                    class="filtre"
+                    onclick="durumFiltresi = 'Basvuru yapildi'; listeyiFiltrele()">
+
+                Başvuru Yapıldı
+
+            </button>
+
+
+            <button
+                    class="filtre"
+                    onclick="durumFiltresi = 'Mulakat'; listeyiFiltrele()">
+
+                Mülakat
+
+            </button>
+
+
+            <button
+                    class="filtre"
+                    onclick="durumFiltresi = 'Teklif'; listeyiFiltrele()">
+
+                Teklif
+
+            </button>
+
+
+            <button
+                    class="filtre"
+                    onclick="durumFiltresi = 'Reddedildi'; listeyiFiltrele()">
+
+                Reddedildi
+
+            </button>
+
+
+            <button
+                    class="filtre"
+                    onclick="durumFiltresi = 'Ise alindi'; listeyiFiltrele()">
+
+                İşe Alındı
+
+            </button>
+
+        </div>
+
+
+        <div id="basvuruListesi"></div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    const API_URL = "/api/basvurular";
+
+    let duzenlenecekId = null;
+
+    let tumBasvurular = [];
+
+    let durumFiltresi = null;
+
+
+    /* BAŞVURU KAYDET */
+
+    function basvuruKaydet() {
+
+        const sirket =
+            document.getElementById("sirket").value.trim();
+
+        const pozisyon =
+            document.getElementById("pozisyon").value.trim();
+
+        const durum =
+            document.getElementById("durum").value;
+
+        const basvuruTarihi =
+            document.getElementById("basvuruTarihi").value;
+
+
+        if (!sirket || !pozisyon) {
+
+            alert(
+                "Şirket ve pozisyon alanlarını doldur."
+            );
+
+            return;
+        }
+
+
+        const basvuru = {
+
+            sirket: sirket,
+
+            pozisyon: pozisyon,
+
+            durum: durum,
+
+            basvuruTarihi:
+                basvuruTarihi || null
+        };
+
+
+        let url = API_URL;
+
+        let method = "POST";
+
+
+        if (duzenlenecekId !== null) {
+
+            url =
+                `${API_URL}/${duzenlenecekId}`;
+
+            method = "PUT";
+
+        }
+
+
+        fetch(url, {
+
+            method: method,
+
+            headers: {
+
+                "Content-Type":
+                    "application/json"
+
+            },
+
+            body:
+                JSON.stringify(basvuru)
+
+        })
+
+            .then(response => {
+
+                if (!response.ok) {
+
+                    return response
+                        .json()
+                        .then(error => {
+
+                            throw new Error(
+                                Object.values(error).join("\n")
+                            );
+
+                        });
+
+                }
+
+                return response;
+
+            })
+
+            .then(() => {
+
+                alert(
+                    duzenlenecekId === null
+                        ? "Başvuru başarıyla eklendi."
+                        : "Başvuru başarıyla güncellendi."
+                );
+
+
+                formuTemizle();
+
+                basvurulariGetir();
+
+            })
+
+            .catch(error => {
+
+                alert(
+                    "Hata:\n" + error.message
+                );
+
+            });
+
+    }
+
+
+    /* DÜZENLE */
+
+    function basvuruDuzenle(id) {
+
+        fetch(`${API_URL}/${id}`)
+
+            .then(response => {
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Başvuru bulunamadı."
+                    );
+
+                }
+
+                return response.json();
+
+            })
+
+            .then(basvuru => {
+
+                document.getElementById("sirket").value =
+                    basvuru.sirket || "";
+
+                document.getElementById("pozisyon").value =
+                    basvuru.pozisyon || "";
+
+                document.getElementById("durum").value =
+                    basvuru.durum || "Basvuru yapildi";
+
+                document.getElementById("basvuruTarihi").value =
+                    basvuru.basvuruTarihi || "";
+
+
+                duzenlenecekId = id;
+
+
+                document.getElementById("formBaslik")
+                    .innerText = "Başvuruyu Düzenle";
+
+
+                document.getElementById("kaydetBtn")
+                    .innerText = "Güncelle";
+
+
+                document.getElementById("iptalBtn")
+                    .classList.remove("gizli");
+
+
+                window.scrollTo({
+
+                    top: 0,
+
+                    behavior: "smooth"
+
+                });
+
+            })
+
+            .catch(error => {
+
+                alert(
+                    "Hata: " + error.message
+                );
+
+            });
+
+    }
+
+
+    /* İPTAL */
+
+    function duzenlemeyiIptalEt() {
+
+        formuTemizle();
+
+    }
+
+
+    /* FORM TEMİZLE */
+
+    function formuTemizle() {
+
+        document.getElementById("sirket").value = "";
+
+        document.getElementById("pozisyon").value = "";
+
+        document.getElementById("basvuruTarihi").value = "";
+
+        document.getElementById("durum").value =
+            "Basvuru yapildi";
+
+
+        duzenlenecekId = null;
+
+
+        document.getElementById("formBaslik")
+            .innerText = "Yeni Başvuru";
+
+
+        document.getElementById("kaydetBtn")
+            .innerText = "+ Başvuru Ekle";
+
+
+        document.getElementById("iptalBtn")
+            .classList.add("gizli");
+
+    }
+
+
+    /* SİL */
+
+    function basvuruSil(id) {
+
+        const onay =
+            confirm(
+                "Bu başvuruyu silmek istediğine emin misin?"
+            );
+
+
+        if (!onay) {
+
+            return;
+
+        }
+
+
+        fetch(`${API_URL}/${id}`, {
+
+            method: "DELETE"
+
+        })
+
+            .then(response => {
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Başvuru silinemedi."
+                    );
+
+                }
+
+            })
+
+            .then(() => {
+
+                basvurulariGetir();
+
+            })
+
+            .catch(error => {
+
+                alert(
+                    "Hata: " + error.message
+                );
+
+            });
+
+    }
+
+
+    /* TÜM BAŞVURULAR */
+
+    function basvurulariGetir() {
+
+        fetch(API_URL)
+
+            .then(response => {
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Başvurular alınamadı."
+                    );
+
+                }
+
+                return response.json();
+
+            })
+
+            .then(data => {
+
+                tumBasvurular = data || [];
+
+                istatistikleriGuncelle(tumBasvurular);
+
+                sonBasvurulariGoster(tumBasvurular);
+
+                listeyiFiltrele();
+
+            })
+
+            .catch(error => {
+
+                console.error(error);
+
+                document.getElementById(
+                    "basvuruListesi"
+                ).innerHTML =
+
+                    `<div class="bos-mesaj">
+                        Başvurular yüklenirken hata oluştu.
+                    </div>`;
+
+            });
+
+    }
+
+
+    /* ARAMA + FİLTRE */
+
+    function listeyiFiltrele() {
+
+        const arama =
+            document.getElementById("arama")
+                .value
+                .trim()
+                .toLowerCase();
+
+
+        let sonuc = [...tumBasvurular];
+
+
+        if (durumFiltresi !== null) {
+
+            sonuc =
+                sonuc.filter(
+                    b => b.durum === durumFiltresi
+                );
+
+        }
+
+
+        if (arama !== "") {
+
+            sonuc =
+                sonuc.filter(b =>
+
+                    (b.sirket || "")
+                        .toLowerCase()
+                        .includes(arama)
+
+                    ||
+
+                    (b.pozisyon || "")
+                        .toLowerCase()
+                        .includes(arama)
+
+                );
+
+        }
+
+
+        listeyiGoster(sonuc);
+
+    }
+
+
+    /* LİSTE */
+
+    function listeyiGoster(basvurular) {
+
+        const liste =
+            document.getElementById(
+                "basvuruListesi"
+            );
+
+
+        if (!basvurular || basvurular.length === 0) {
+
+            liste.innerHTML =
+
+                `<div class="bos-mesaj">
+                    Bu kriterlere uygun başvuru bulunmuyor.
+                </div>`;
+
+            return;
+
+        }
+
+
+        const siraliBasvurular =
+            [...basvurular].sort((a, b) => {
+
+                if (!a.basvuruTarihi && !b.basvuruTarihi) {
+                    return (b.id || 0) - (a.id || 0);
+                }
+
+                if (!a.basvuruTarihi) {
+                    return 1;
+                }
+
+                if (!b.basvuruTarihi) {
+                    return -1;
+                }
+
+                return new Date(b.basvuruTarihi)
+                    - new Date(a.basvuruTarihi);
+
+            });
+
+
+        liste.innerHTML =
+            siraliBasvurular.map(basvuru => {
+
+                let tarih =
+                    basvuru.basvuruTarihi;
+
+
+                if (tarih) {
+
+                    const parcalar =
+                        tarih.split("-");
+
+                    tarih =
+                        `${parcalar[2]}.${parcalar[1]}.${parcalar[0]}`;
+
+                } else {
+
+                    tarih =
+                        "Belirtilmedi";
+
+                }
+
+
+                let durumClass =
+                    "durum-basvuru";
+
+
+                if (basvuru.durum === "Mulakat") {
+
+                    durumClass =
+                        "durum-mulakat";
+
+                }
+
+                else if (basvuru.durum === "Teklif") {
+
+                    durumClass =
+                        "durum-teklif";
+
+                }
+
+                else if (basvuru.durum === "Reddedildi") {
+
+                    durumClass =
+                        "durum-reddedildi";
+
+                }
+
+                else if (basvuru.durum === "Ise alindi") {
+
+                    durumClass =
+                        "durum-ise";
+
+                }
+
+
+                return `
+
+                    <div class="basvuru">
+
+                        <div class="basvuru-ust">
+
+                            <div>
+
+                                <h3>
+                                    ${guvenliMetin(basvuru.sirket)}
+                                </h3>
+
+                                <div class="pozisyon">
+                                    ${guvenliMetin(basvuru.pozisyon)}
+                                </div>
+
+                            </div>
+
+
+                            <span class="durum ${durumClass}">
+
+                                ${durumGoster(basvuru.durum)}
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="tarih">
+
+                            Başvuru Tarihi:
+                            <strong>${tarih}</strong>
+
+                        </div>
+
+
+                        <div class="basvuru-alt">
+
+                            <div></div>
+
+
+                            <div class="basvuru-butonlari">
+
+                                <button
+                                    class="edit"
+                                    onclick="basvuruDuzenle(${basvuru.id})">
+
+                                    Düzenle
+
+                                </button>
+
+
+                                <button
+                                    class="delete"
+                                    onclick="basvuruSil(${basvuru.id})">
+
+                                    Sil
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            }).join("");
+
+    }
+
+
+    /* SON BAŞVURULAR */
+
+    function sonBasvurulariGoster(basvurular) {
+
+        const alan =
+            document.getElementById("sonBasvurular");
+
+
+        if (!basvurular || basvurular.length === 0) {
+
+            alan.innerHTML =
+
+                `<div class="bos-mesaj">
+                    Henüz başvuru bulunmuyor.
+                </div>`;
+
+            return;
+
+        }
+
+
+        const sirali =
+            [...basvurular].sort((a, b) => {
+
+                if (!a.basvuruTarihi && !b.basvuruTarihi) {
+                    return (b.id || 0) - (a.id || 0);
+                }
+
+                if (!a.basvuruTarihi) {
+                    return 1;
+                }
+
+                if (!b.basvuruTarihi) {
+                    return -1;
+                }
+
+                return new Date(b.basvuruTarihi)
+                    - new Date(a.basvuruTarihi);
+
+            });
+
+
+        const sonBes =
+            sirali.slice(0, 5);
+
+
+        alan.innerHTML =
+            sonBes.map(b => {
+
+                const tarih =
+                    tarihGoster(b.basvuruTarihi);
+
+
+                return `
+
+                    <div class="son-basvuru">
+
+                        <div class="son-sol">
+
+                            <h4>
+                                ${guvenliMetin(b.sirket)}
+                            </h4>
+
+                            <p>
+                                ${guvenliMetin(b.pozisyon)}
+                            </p>
+
+                        </div>
+
+                        <div class="son-sag">
+
+                            <span class="durum ${durumClassGetir(b.durum)}">
+
+                                ${durumGoster(b.durum)}
+
+                            </span>
+
+                            <span class="son-tarih">
+
+                                ${tarih}
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            }).join("");
+
+    }
+
+
+    /* DURUM CLASS */
+
+    function durumClassGetir(durum) {
+
+        if (durum === "Mulakat") {
+            return "durum-mulakat";
+        }
+
+        if (durum === "Teklif") {
+            return "durum-teklif";
+        }
+
+        if (durum === "Reddedildi") {
+            return "durum-reddedildi";
+        }
+
+        if (durum === "Ise alindi") {
+            return "durum-ise";
+        }
+
+        return "durum-basvuru";
+
+    }
+
+
+    /* DURUM GÖRÜNÜMÜ */
+
+    function durumGoster(durum) {
+
+        if (durum === "Basvuru yapildi") {
+            return "Başvuru Yapıldı";
+        }
+
+        if (durum === "Mulakat") {
+            return "Mülakat";
+        }
+
+        if (durum === "Ise alindi") {
+            return "İşe Alındı";
+        }
+
+        if (durum === "Reddedildi") {
+            return "Reddedildi";
+        }
+
+        if (durum === "Teklif") {
+            return "Teklif";
+        }
+
+        return durum || "Belirtilmedi";
+
+    }
+
+
+    /* TARİH */
+
+    function tarihGoster(tarih) {
+
+        if (!tarih) {
+            return "Tarih belirtilmedi";
+        }
+
+
+        const parcalar =
+            tarih.split("-");
+
+
+        if (parcalar.length !== 3) {
+            return tarih;
+        }
+
+
+        return `${parcalar[2]}.${parcalar[1]}.${parcalar[0]}`;
+
+    }
+
+
+    /* İSTATİSTİKLER */
+
+    function istatistikleriGuncelle(basvurular) {
+
+        const toplam =
+            basvurular.length;
+
+
+        const basvuru =
+            basvurular.filter(
+                b => b.durum === "Basvuru yapildi"
+            ).length;
+
+
+        const mulakat =
+            basvurular.filter(
+                b => b.durum === "Mulakat"
+            ).length;
+
+
+        const teklif =
+            basvurular.filter(
+                b => b.durum === "Teklif"
+            ).length;
+
+
+        const reddedildi =
+            basvurular.filter(
+                b => b.durum === "Reddedildi"
+            ).length;
+
+
+        const iseAlindi =
+            basvurular.filter(
+                b => b.durum === "Ise alindi"
+            ).length;
+
+
+        document.getElementById(
+            "toplamBasvuru"
+        ).innerText = toplam;
+
+
+        document.getElementById(
+            "basvuruSayisi"
+        ).innerText = basvuru;
+
+
+        document.getElementById(
+            "mulakatSayisi"
+        ).innerText = mulakat;
+
+
+        document.getElementById(
+            "teklifSayisi"
+        ).innerText = teklif;
+
+
+        document.getElementById(
+            "reddedildiSayisi"
+        ).innerText = reddedildi;
+
+
+        document.getElementById(
+            "iseAlindiSayisi"
+        ).innerText = iseAlindi;
+
+
+        /* PROGRESS */
+
+        progressGuncelle(
+            "progressBasvuru",
+            "progressBasvuruText",
+            basvuru,
+            toplam
+        );
+
+
+        progressGuncelle(
+            "progressMulakat",
+            "progressMulakatText",
+            mulakat,
+            toplam
+        );
+
+
+        progressGuncelle(
+            "progressTeklif",
+            "progressTeklifText",
+            teklif,
+            toplam
+        );
+
+
+        progressGuncelle(
+            "progressReddedildi",
+            "progressReddedildiText",
+            reddedildi,
+            toplam
+        );
+
+
+        progressGuncelle(
+            "progressIse",
+            "progressIseText",
+            iseAlindi,
+            toplam
+        );
+
+
+        /* ORANLAR */
+
+        document.getElementById(
+            "mulakatOrani"
+        ).innerText =
+            "%" + oranHesapla(mulakat, toplam);
+
+
+        document.getElementById(
+            "teklifOrani"
+        ).innerText =
+            "%" + oranHesapla(teklif, toplam);
+
+
+        document.getElementById(
+            "iseAlinmaOrani"
+        ).innerText =
+            "%" + oranHesapla(iseAlindi, toplam);
+
+    }
+
+
+    /* PROGRESS GÜNCELLE */
+
+    function progressGuncelle(
+        barId,
+        textId,
+        sayi,
+        toplam
+    ) {
+
+        const yuzde =
+            toplam === 0
+                ? 0
+                : (sayi / toplam) * 100;
+
+
+        document.getElementById(barId)
+            .style.width = yuzde + "%";
+
+
+        document.getElementById(textId)
+            .innerText =
+            `${sayi} (%${Math.round(yuzde)})`;
+
+    }
+
+
+    /* ORAN HESAPLA */
+
+    function oranHesapla(sayi, toplam) {
+
+        if (toplam === 0) {
+            return 0;
+        }
+
+
+        return Math.round(
+            (sayi / toplam) * 100
+        );
+
+    }
+
+
+    /* GÜVENLİ METİN */
+
+    function guvenliMetin(metin) {
+
+        if (!metin) {
+            return "";
+        }
+
+
+        return String(metin)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+
+    }
+
+
+    /* SAYFA AÇILDIĞINDA */
+
+    basvurulariGetir();
+
+</script>
+
+</body>
+</html>
